@@ -1,10 +1,12 @@
 name: Update hero brief
 
-# Every morning, check the Ghost RSS feed. If a new brief is out, recapture it
-# on the phone mockup and republish the site. Otherwise do nothing.
+# Every hour, check the Ghost RSS feed. If a new brief is out, recapture it
+# on the phone mockup and republish the site. Otherwise do nothing (a few
+# seconds). Hourly because briefs go out in the afternoon (13:00 UTC) and
+# GitHub may skip or delay a single daily run.
 on:
   schedule:
-    - cron: "0 6 * * *"   # 06:00 UTC = 07:00 Paris (08:00 in summer)
+    - cron: "17 * * * *"   # every hour at :17, off the busy top of the hour
   workflow_dispatch:
     inputs:
       force:
