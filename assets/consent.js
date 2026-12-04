@@ -2,7 +2,7 @@
  * AI Executive — cookie consent + LinkedIn Insight Tag
  *
  * One file for www.aiexecutivemedia.com and brief.aiexecutivemedia.com (Ghost).
- * - Shows a small bilingual (EN/FR) banner until the visitor chooses.
+ * - Shows a small English banner until the visitor chooses.
  * - The LinkedIn Insight Tag loads ONLY after "Accept" (Québec Law 25: tracking
  *   technologies off by default). "Decline" is as easy as "Accept".
  * - The choice is stored in a first-party cookie shared by both subdomains,
@@ -29,22 +29,14 @@
   var partnerId = ((script && script.getAttribute("data-linkedin-partner-id")) || DEFAULT_PARTNER_ID).trim();
   if (!/^\d+$/.test(partnerId)) partnerId = "";
 
-  var fr = /^fr\b/i.test(navigator.language || "");
-  var T = fr
-    ? {
-        label: "Témoins",
-        text: "Nous utilisons l'Insight Tag de LinkedIn pour mesurer nos publicités, seulement si vous l'acceptez. Nos statistiques d'audience n'utilisent pas de témoins.",
-        accept: "Accepter",
-        decline: "Refuser",
-        privacy: "Politique de confidentialité",
-      }
-    : {
-        label: "Cookies",
-        text: "We use the LinkedIn Insight Tag to measure our ads, only if you accept. Our audience statistics use no cookies.",
-        accept: "Accept",
-        decline: "Decline",
-        privacy: "Privacy policy",
-      };
+  // English only: both sites are in English.
+  var T = {
+    label: "Cookies",
+    text: "We use the LinkedIn Insight Tag to measure our ads, only if you accept. Our audience statistics use no cookies.",
+    accept: "Accept",
+    decline: "Decline",
+    privacy: "Privacy policy",
+  };
 
   function cookieDomain() {
     var h = location.hostname;
